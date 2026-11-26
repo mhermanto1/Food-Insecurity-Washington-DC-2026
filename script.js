@@ -1,8 +1,9 @@
 // Set map view to DC
 const map = L.map('map').setView([38.9072, -77.0369], 11);
 
-// FOR LAYERS
+// FOR TOGGLING LAYERS
 const overlayMaps = {};
+const layerControl = L.control.layers(null, overlayMaps).addTo(map);
 
 // Base map
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -104,8 +105,7 @@ fetch(wardsUrl)
 
         }).addTo(map);
         // Add wardsLayer to layer toggles
-        overlayMaps["SNAP Households by Ward"] = wardsLayer;
-        L.control.layers(null, overlayMaps).addTo(map);
+        layerControl.addOverlay(wardsLayer, "SNAP Households by Ward");
         map.fitBounds(wardsLayer.getBounds());
     })
     .catch(error => {
@@ -146,3 +146,125 @@ legend.onAdd = function (map) {
 
 // Add the legend control to the map.
 legend.addTo(map);
+
+// FOOD BANK LAYER
+const foodProvidersUrl = "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Public_Safety_WebMercator/MapServer/26/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&f=geojson";
+
+fetch(foodProvidersUrl)
+    // .then() runs after the server responds
+    .then(response => {
+        if(!response.ok) {
+            throw new Error("Could not load food provider data");
+        }
+        return response.json();
+    })
+
+    .then(data => {
+        // create layer from geoJSON
+        const foodProvidersLayer = L.geoJSON(data, {
+            // point customization
+            // feature = info about one food provider (not using it atm)
+            // latlng = location of that food provider
+            pointToLayer: function (_feature, latlng) {
+                return L.circleMarker(latlng, {
+                    radius: 6,
+                    fillColor: "#3182bd",
+                    color: "#ffffff",
+                    weight: 1,
+                    opacity: 1,
+                    fillOpacity: 0.8
+                });
+            },
+            // Add popups to each point
+            onEachFeature: function (feature, layer) {
+                const properties = feature.properties;
+                console.log("show feature properties!!",Object.entries(properties));
+
+                let popupContent = "<strong>Food Provider</strong><br>";
+
+                // for key, value in properties.items()
+                for (const [key, value] of Object.entries(properties)) {
+                    if (
+                        value !== null &&
+                        value !== "" && (
+                        key.toUpperCase() =="AGENCY_NAM" ||
+                        key.toUpperCase() == "ADDRESS_FU"
+                        )
+                        // LOOK INTO WHAT THE OTHER KEYS MEAN AND MAYBE ADD THEM TOO
+                    ) {
+                        // set better looking name for the keys
+                        let displayName = key;
+                        if (key.toUpperCase() === "AGENCY_NAM") {
+                            displayName = "Agency Name";
+                        }
+                        if (key.toUpperCase() === "ADDRESS_FU") {
+                            displayName = "Address"
+                        }
+                        popupContent += "<strong>",displayName, ":</strong> ",value,"<br>";
+                        }
+                }
+                layer.bindPopup(popupContent);
+            }
+        });
+        foodProvidersLayer.addTo(map);
+        layerControl.addOverlay(
+            foodProvidersLayer,
+            "Food Providers"
+        );
+    })
+
+// METRO ENTRACNCES LAYER
+const metroUrl = "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Transportation_Rail_Bus_WebMercator/MapServer/50/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&f=geojson"
+
+// Get metro entrance data
+fetch(metroUrl)
+    .then(response=> {
+        if(!response.ok) {
+            throw new Error("Could not fetch metro data");
+        }
+        return response.json();
+    })
+
+    // CREATE METRO LAYER
+    .then(data => {
+        // create layer from geoJSON
+        const metroLayer = L.geoJSON(data, {
+            // point customization
+            // feature = info about one food provider (not using it atm)
+            // latlng = location of that food provider
+            pointToLayer: function (_feature, latlng) {
+                return L.circleMarker(latlng, {
+                    radius: 4,
+                    fillColor: "#24410d",
+                    color: "#ffffff",
+                    weight: 1,
+                    opacity: 1,
+                    fillOpacity: 0.8
+                });
+            },
+            onEachFeature: function (feature, layer) {
+                const properties = feature.properties;
+                console.log("check this",Object.entries(properties));
+
+                let popupContent = "<strong>Metro Entrance</strong><br>"
+
+                for (const [key, value] of Object.entries(properties)) {
+                    if (
+                        value !== null &&
+                        value !== ""
+                    ) {
+                        popupContent += "<strong>", key, ":</strong>", value, "<br>";
+                    }
+                }
+                layer.bindPopup(popupContent);
+            }
+    });
+    metroLayer.addTo(map);
+
+    layerControl.addOverlay(
+        metroLayer,"Metro Station Entrances"
+    );
+})
+.catch(error => {
+    console.error("Metro entrance layer error:",error);
+});
