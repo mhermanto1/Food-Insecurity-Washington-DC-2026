@@ -15,14 +15,85 @@
 .test {
     color:aqua
 } */
+html {
+    scroll-behavior: smooth;
+    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
 
+h1 {
+    font-size: 4rem;
+}
+
+/* All pages */
+.page-container {
+    background: green;
+    height: 100vh;
+    width: 100vw;
+}
+
+.down-arrow-container {
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+}
+
+.down-arrow {
+    /* Center arrow in circle */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 50px;
+    height: 50px;
+    /* background-color: #3498db; */
+    border-color: black;
+    border-width: 1px;
+    border-style: solid;
+    /* Make it a circle */
+    border-radius: 50%;
+    /* Font */
+    color: black;
+    font-size: 2rem;
+    /* Fade */
+    transition-duration: 0.3s;
+}
+
+.down-arrow:hover {
+    background-color: black;
+    color: white;
+}
+
+/* ---------------------------- */
+/* P1: TITLE */
+/* ---------------------------- */
+#p1-container {
+    display: flex;
+    /* Vertical alignment */
+    align-items: center;
+}
+/* Title on P1 */
+.title-container {
+    background: red;
+    width: 75vw;
+}
+
+/* ---------------------------- */
+/* P2: FOOD INSECURITY DEFINITION */
+/* ---------------------------- */
+#p2-container {
+    display: flex;
+    /* Horizontal alignment */
+    justify-content: center;
+    /* Vertical alignment */
+    align-items: center;
+    /* Text alignment */
+    text-align: center;
+}
 #map {
     width: 100%;
     height: 70vh;
     min-height: 450px;
     border-radius: 8px;
 }
-
 
 /* Legend box */
 .legend {
