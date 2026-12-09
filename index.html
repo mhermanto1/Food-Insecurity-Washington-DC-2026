@@ -24,6 +24,9 @@
             integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
             crossorigin=""
         />
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=PT+Mono&display=swap" rel="stylesheet">
     </head>
     <body>
         <!-- -------------------------------------------- -->
@@ -32,46 +35,464 @@
         <div id="p1-container" class="page-container">
             <div class="title-container">
                 <h1 style="font-size: 5rem;">Food Insecurity in Washington, DC</h1>
-                <p>Food insecurity affects _</p>
+                <p>Food insecurity, as defined by the U.S. Department of Agriculture, is a household-level economic and social condition of limited or uncertain access to adequate food <a href="#src1">[1]</a>.</p>
                 <div class="down-arrow-container">
-                    <a href="#p2-container">
+                    <p>Correlating Factors</p>
+                    <a href="#p3-container" id="p1-down-arrow">
                         <span class="down-arrow">↓</span>
                     </a>
                 </div>
             </div>
         </div>
+
+        <!-- --------------------------------------------------------------------------------------------------------------------------- -->
+
         <!-- -------------------------------------------- -->
         <!-- P2: FOOD INSECURITY DEFINITION -->
         <!-- -------------------------------------------- -->
-        <div id="p2-container" class="page-container">
+        <!-- <div id="p2-container" class="page-container">
             <div class="title-container">
-                <h1>What is food insecurity?</h1>
+                <h1 class="typewriter" id="p2-typewriter">What is food insecurity?</h1>
                 <p>Food insecurity, as defined by the U.S. Department of Agriculture, is a household-level economic and social condition of limited or uncertain access to adequate food. <a href="#src1">[1]</a></p>
             </div>
-            <div class="right-arrow-container">
-                <a href="#p3-container">
-                    <span class="right-arrow">→</span>
+            <div class="up-arrow-container">
+                <p>Title</p>
+                <a href="#p1-container">
+                    <span class="up-arrow">↑</span>
                 </a>
             </div>
-        </div>
+            <div class="down-arrow-container">
+                <p>Correlating factors</p>
+                <a href="#p3-container">
+                    <span class="down-arrow">↓</span>
+                </a>
+            </div>
+        </div> -->
+
+        <!-- --------------------------------------------------------------------------------------------------------------------------- -->
+
         <!-- -------------------------------------------- -->
         <!-- P3: CORRELATING FACTORS-->
         <!-- -------------------------------------------- -->
         <div id="p3-container" class="page-container">
-            <div class="title-container">
-                <h1>Food insecurity is correlated with...</h1>
-                <p>> Marginalized populations</p>
-                <p>> Transportation accessibility</p>
-                <p>> Food deserts</p>
+            <div class="slide">
+                <div class="slide-heading">
+                    <h1>Food insecurity is correlated with...</h1>
+                </div>
+                <div class="slide-content">
+                    <div class="first-box">
+                        <h2>Marginalized Populations</h2>
+                        <p>
+                            Certain groups of people who may experience unfair treatment and opportunities due to social and/or economic factors.
+                            These groups may experience lower rates of food security. </br>
+                            Some examples include: immigrants, disabled individuals, and children <a href="#src2">[2].</a>
+                        </p>
+                        <div id="person-clipart" class="clipart">
+                            <img class="orange-person" src="person.svg">
+                            <img class="orange-person" src="person.svg">
+                            <img class="blue-person" src="person.svg">
+                        </div>
+                    </div>
+                    <div class="second-box">
+                        <h2>Transportation Accessibility</h2>
+                        <p>
+                            Lack of accessibility to reliable transportation can make it more difficult to access food sources.
+                            This is especially prevalent in food deserts <a href="#src3">[3].</a>
+                        </p>
+                        <div id="car-clipart" class="clipart">
+                            <img src="car.svg">
+                        </div>
+                    </div>
+                    <div class="third-box">
+                        <h2>Food Deserts</h2>
+                        <p>
+                            An area which lacks stores that sell affordable and healthy food <a href="#src4">[4].</a>
+                        </p>
+                        <div id="cactus-clipart" class="clipart">
+                            <img src="cactus.svg">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="up-arrow-container">
+                <p>Title</p>
+                <a href="#p1-container">
+                    <span class="up-arrow">↑</span>
+                </a>
             </div>
             <div class="down-arrow-container">
-                <a href="#p2-container">
+                <p>Food Deserts</p>
+                <a href="#p4-container">
                     <span class="down-arrow">↓</span>
                 </a>
             </div>
         </div>
 
+        
+        <!-- -------------------------------------------- -->
+        <!-- P4: WHAT ARE FOOD DESERTS -->
+        <!-- -------------------------------------------- -->
+        <div id="p4-container" class="page-container">
+            <div class="slide">
+                <div class="slide-heading">
+                    <h1>What are food deserts?</h1>
+                </div>
+                <div class="slide-content">
+                <!-- <div class="title-container"> -->
+                    <div class="map-container">
+                        <p>Map of grocery store coverage in Washington, DC <a href="#src5">[5]</a>, <a href="#src6">[6]</a></p>
+                        <div class="map" id="grocery-map"></div>
+                    </div>
+                    <div class="right-container">
+                        <div class="right">
+                            <p>Food deserts can be defined in many ways. In the case of this study, food deserts are defined by areas that are not within a
+                                1-mile radius of a grocery store.</p>
+                            <p>The map on the left showcases Washington, DC split by its 8 wards which were last drawn in 2022 <a href="#src7">[7]</a>.</p>
+                            <p>Each point on the map represents an open,
+                                <span class="popup-container">
+                                    full-service grocery store
+                                    <button class="question-mark">?</button>
+                                <span class="popup-box">
+                                    <button class="popup-close">&times;</button>
+                                    <span>As defined by the Alcoholic Beverage and Cannabis Administration,
+                                        a full-service grocery store contains 6 of the 7 categories: fresh fruits/vegetables,
+                                        fresh and raw meat, dairy products, canned foods, frozen foods, dry groceries and baked goods,
+                                        and non-alcoholic beverages <a href="#src8">[8]</a>.</span>
+                                </span>
+                            </span>
+                            as of October 30, 2026, surrounded by a 1-mile buffer.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="up-arrow-container">
+                <p>Correlating Factors</p>
+                <a href="#p3-container">
+                    <span class="up-arrow">↑</span>
+                </a>
+            </div>
+            <div class="down-arrow-container">
+                <p>Let's break this down even further</p>
+                <a href="#p5-container">
+                    <span class="down-arrow">↓</span>
+                </a>
+            </div>
+        </div>
+        <!-- -------------------------------------------- -->
+        <!-- P5: FOOD DESERT CHOROPLETH MAP -->
+        <!-- -------------------------------------------- -->
+        <div id="p5-container" class="page-container">
+            <div class="slide">
+                <div class="slide-heading">
+                    <h1>Grocery Store Coverage</h1>
+                </div>
+                <p>The following map showcases grocery store coverage by ward. The lighter the ward, the less area is covered by 1-mile grocery store buffers, indicating a stronger presence of food deserts.</p>
+                <div class="map" id="grocery-choropleth-map"></div>
+            </div>
+            <div class="up-arrow-container">
+                <p>Food Deserts</p>
+                <a href="#p4-container">
+                    <span class="up-arrow">↑</span>
+                </a>
+            </div>
+            <div class="down-arrow-container">
+                <p>Household Income</p>
+                <a href="#p6-container">
+                    <span class="down-arrow">↓</span>
+                </a>
+            </div>
+        </div>
+        <!-- -------------------------------------------- -->
+        <!-- P6: MEDIAN HOUSEHOLD INCOME BAR GRAPH -->
+        <!-- -------------------------------------------- -->
+        <div id="p6-container" class="page-container">
+            <div class="slide">
+                <div class="slide-heading">
+                    <h1>Household Income</h1>
+                </div>
+                <div class="slide-content">
+                <!-- <div class="title-container"> -->
+                    <!-- <div id="p6-map-container"> -->
+                        <div id="income-bargraph-container">
+                            <canvas id="income-bargraph"></canvas>
+                        </div>
+                    <!-- </div> -->
+                    <div id="p6-right-container">
+                        <div id="p4-right">
+                            <p>It is evident that the wards with the lowest coverage of full-service grocery stores also have
+                                the lowest median household incomes as of 2024 <a href="#src5">[5]</a>.
+                                <br><br>This aligns with the behavior of grocery stores being less inclined to open locations in impoverished areas--this is called supermarket redlining.
+                                Such decisions may be due to reasons such as low profit margins, higher crime rates, and the stigmatization of minority neighborhoods <a href="#src9">[9]</a>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="up-arrow-container">
+                <p>Grocery Store Coverage</p>
+                <a href="#p5-container">
+                    <span class="up-arrow">↑</span>
+                </a>
+            </div>
+            <div class="down-arrow-container">
+                <p>So what's the relation?</p>
+                <a href="#p7-container">
+                    <span class="down-arrow">↓</span>
+                </a>
+            </div>
+        </div>
+        <!-- -------------------------------------------- -->
+        <!-- P7: THE CORRELATION BETWEEN LOW INCOME AND FOOD INSECURITY -->
+        <!-- -------------------------------------------- -->
+        <div id="p7-container" class="page-container">
+            <div class="slide">
+                <div class="slide-heading">
+                    <h1>What's the Relation?</h1>
+                    <p><em>Hover over the connections to reveal more information.</em></p>
+                </div>
+                <!-- <div class="slide-content"></div> -->
+                <div id="income-food-container">
+                    <div id="connection-info"></div>
+                    <div id="income-food">
+                        <div id="gov-connection">government</div>
+                        <div class="connection" data-info="The government cannot mandate the operation of grocery stores due to the
+                        Takings Clause of the Fifth Consitutional Amendment which states that the government is prohibited from taking private property
+                        for public use [10].">
+                            <div class="line-connection"></div>
+                            <div class="x-connection">&times;</div>
+                            <div class="arrow-connection"></div>
+                        </div>
+                        <div id="store-connection">grocery store</div>
+                        <div class="connection" data-info="Supermarket redlining leads to a lack of grocery stores in improverished areas [9].">
+                            <div class="line-connection"></div>
+                            <div class="x-connection">&times;</div>
+                            <div class="arrow-connection"></div>
+                        </div>
+                        <div id="impoverish-connection">impoverished areas</div>
+                        <div class="return-connection" data-info="People who reside in impoverished areas have little access to grocery stores nearby them.">
+                            <div class="return-arrow-connection"></div>
+                            <div class="return-x-connection">&times;</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="up-arrow-container">
+                <p>Grocery Store Coverage</p>
+                <a href="#p6-container">
+                    <span class="up-arrow">↑</span>
+                </a>
+            </div>
+            <div class="down-arrow-container">
+                <p>Vehicle Ownership</p>
+                <a href="#p8-container">
+                    <span class="down-arrow">↓</span>
+                </a>
+            </div>
+        </div>
+        <!-- -------------------------------------------- -->
+        <!-- P8: VEHICLE OWNERSHIP RATE -->
+        <!-- -------------------------------------------- -->
+<!-- -------------------------------------------- -->
+<!-- P8: VEHICLE OWNERSHIP RATE -->
+<!-- -------------------------------------------- -->
+<div id="p8-container" class="page-container">
+    <div class="vehicle-grid">
+        <div></div>
+        <h2>Households without a Vehicle <a href="#src11">[11]</a></h2>
+        <h2>Area Not Covered by Grocery Store Buffers</h2>
+        <!-- Ward 7 row-->
+        <div class="row-label">Ward 7</div>
+        <div class="house-display" tabindex="0">
+            <div class="house-row">
+                <div class="house" style="--fill: 100%"></div>
+                <div class="house" style="--fill: 70%"></div>
+                <div class="house" style="--fill: 0%"></div>
+                <div class="house" style="--fill: 0%"></div>
+                <div class="house" style="--fill: 0%"></div>
+            </div>
+            <div class="house-tooltip">1.7 in 5 households do not own a vehicle</div>
+        </div>
+        <div class="row-percentage">32.07%</div>
+        <!-- Ward 8 row-->
+        <div class="row-label">Ward 8</div>
+        <div class="house-display" tabindex="0">
+            <div class="house-row">
+                <div class="house" style="--fill: 100%"></div>
+                <div class="house" style="--fill: 100%"></div>
+                <div class="house" style="--fill: 10%"></div>
+                <div class="house" style="--fill: 0%"></div>
+                <div class="house" style="--fill: 0%"></div>
+            </div>
+            <div class="house-tooltip">2.1 in 5 households do not own a vehicle</div>
+        </div>
+        <div class="row-percentage">64.09%</div>
+        <!-- washington DC row -->
+        <div class="row-label">Washington, DC</div>
+        <div class="house-display" tabindex="0">
+            <div class="house-row">
+                <div class="house" style="--fill: 100%"></div>
+                <div class="house" style="--fill: 80%"></div>
+                <div class="house" style="--fill: 0%"></div>
+                <div class="house" style="--fill: 0%"></div>
+                <div class="house" style="--fill: 0%"></div>
+            </div>
+            <div class="house-tooltip">1.8 in 5 housesholds do not own a vehicle</div>
+        </div>
+        <div class="row-explanation">
+            <strong><em>So how can households without a car access grocery stores?</em></strong>
+        </div>
+    </div>
+    <div class="up-arrow-container">
+        <p>What's the Relation?</p>
+        <a href="#p7-container">
+            <span class="up-arrow">↑</span>
+        </a>
+    </div>
 
+    <div class="down-arrow-container">
+        <p>Public Transportation</p>
+        <a href="#p9-container">
+            <span class="down-arrow">↓</span>
+        </a>
+    </div>
+
+</div>
+        <!-- -------------------------------------------- -->
+        <!-- P9: PUBLIC TRANSPORTATION -->
+        <!-- -------------------------------------------- -->
+
+        <div id="p9-container" class="page-container">
+            <div class="slide">
+                <div class="slide-heading">
+                    <h1>Public Transportation</h1>
+                </div>
+                <div class="slide-content">
+                <!-- <div class="title-container"> -->
+                    <div class="map-container">
+                        <!-- <p>Map of grocery store coverage in Washington, DC <a href="#src5">[5]</a>, <a href="#src6">[6]</a></p> -->
+                        <div class="map" id="public-transport-map"></div>
+                    </div>
+                    <div class="right-container">
+                        <div class="right">
+                            <p>Metro station entrances are more clustered around the center of Washington, DC <a href="#src12">[12]</a>.
+                                Fortunately, there are numerous bus stops all throughout the city <a href="#src13">[13]</a> however
+                                taking the bus is more time-consuming due to road traffic and more frequent stops.
+                                <br><br>
+                                Other than that, public transportation costs money and makes it difficult for shoppers
+                                to carry a lot of groceries. Public transportation also poses challenges for handicapped
+                                individuals.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="up-arrow-container">
+                <p>Vehicle Ownership</p>
+                <a href="#p8-container">
+                    <span class="up-arrow">↑</span>
+                </a>
+            </div>
+            <div class="down-arrow-container">
+                <p>CPI and SNAP</p>
+                <a href="#p10-container">
+                    <span class="down-arrow">↓</span>
+                </a>
+            </div>
+        </div>
+        <!-- -------------------------------------------- -->
+        <!-- P10: COST OF LIVING -->
+        <!-- -------------------------------------------- -->
+        <div id="p10-container" class="page-container">
+            <div class="slide">
+                <div class="slide-heading">
+                    <h1>CPI and SNAP</h1>
+                </div>
+                <p>Even for food insecure individuals who do have reliable access to full-service grocery stores,
+                    the overall cost of living is steadily on the rise, making it difficult for them to consistently
+                    rely on obtaining good quality food.
+                </p>
+                <div id="linegraph-container">
+                    
+                
+                    <div id="cost-linegraph-container">
+                        <canvas id="cost-linegraph"></canvas>
+                    </div>
+                    <div id="linegraph-desc">
+                        <p><strong>Consumer Price Index (CPI)</strong>:
+                            a measure of the average change over time in the prices paid by consumers. The percentage increase
+                            overtime is a key indicator of inflation <a href="#src15">[15]</a>, <a href="#src16">[16]</a>.
+                        </p>
+                        <p><strong>Supplemental Nutrition Assistance Program (SNAP)</strong>:
+                            provides food assistance to families and individuals in need <a href="#src17">[17]</a>.
+                            A recent dip in SNAP enrollment can be explained to the implementation of the One Big Beautiful Bill Act (July 2025)
+                            which cuts funding from the program and imposes stricter requirements on SNAP participants <a href="#src18">[18]</a>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="up-arrow-container">
+                <p>Public Transportation</p>
+                <a href="#p9-container">
+                    <span class="up-arrow">↑</span>
+                </a>
+            </div>
+            <div class="down-arrow-container">
+                <p>How to Help</p>
+                <a href="#p11-container">
+                    <span class="down-arrow">↓</span>
+                </a>
+            </div>
+        </div>
+        <!-- -------------------------------------------- -->
+        <!-- P11: HOW TO HELP -->
+        <!-- -------------------------------------------- -->
+        <div id="p11-container" class="page-container">
+            <div class="slide">
+                <div class="slide-heading">
+                    <h1>What can you do to help?</h1>
+                </div>
+                <div class="slide-content">
+                    <div class="first-box">
+                        <h2>Advocate</h2>
+                        <p>Spread the word on the severity of food insecurity to your peers.</p>
+                        <p>Contact your local representative to increase funding in food banks and push for
+                            making the SNAP application process easier on a local level.
+                        </p>
+                        <img src="megaphone.svg" style="width:10vw;">
+                    </div>
+                    <div class="second-box">
+                        <h2>Donate</h2>
+                        <p>
+                           Donate money and canned goods to food provider locations.
+                        </p>
+                        <img src="money-simple.svg" style="width:10vw;">
+                    </div>
+                    <div class="third-box">
+                        <h2>Volunteer</h2>
+                        <p>
+                            Volunteer at your local food provider, school-based meal programs, and community gardens.
+                        </p>
+                       <img src="Handshake.svg" style="width:10vw;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="up-arrow-container">
+                <p>CPI and SNAP</p>
+                <a href="#p10-container">
+                    <span class="up-arrow">↑</span>
+                </a>
+            </div>
+            
+            <div class="down-arrow-container">
+                <p>References</p>
+                <a href="#srcs-container">
+                    <span class="down-arrow">↓</span>
+                </a>
+            </div>
+        </div>
         <!-- -------------------------------------------- -->
         <!-- REFERENCES -->
         <!-- -------------------------------------------- -->
@@ -79,33 +500,36 @@
             <div class="title-container">
                 <div class="title">
                     <h1>References</h1>
-                    <p id="src1">[1] https://www.ers.usda.gov/topics/food-nutrition-assistance/food-security-in-the-us/definitions-of-food-security</p>
+                    <p id="src1">1. U.S. Department of Agriculture, “USDA ERS - Definitions of Food Security,” <em>www.ers.usda.gov</em>, Jan. 10, 2025. https://www.ers.usda.gov/topics/food-nutrition-assistance/food-security-in-the-us/definitions-of-food-security (accessed Dec. 08, 2026).</p>
+                    <p id="src2">2. “LibGuides: Social Welfare Policies & Services: Marginalized Populations,” <em>Monmouth.edu</em>, 2017. https://guides.monmouth.edu/SWPolicies/marginalized_populations (accessed Dec. 08, 2026).</p>
+                    <p id="src3">3. B. L. Smarsh, Y. S. Park, S. H. Lee, D. M. Harris, and H. M. Blanck, “Public Transit Supports for Food Access: 2021 National Survey of Community-Based Policy and Environmental Supports for Healthy Eating and Active Living (CBS HEAL),” <em>Preventing Chronic Disease</em>, vol. 22, May 2025, doi: 10.5888/pcd22.240458.</p>
+                    <p id="src4">4. D. Nulph, R. Williams, and M. Ver Ploeg, “USDA ERS - Data Feature: Mapping Food Deserts in the U.S.,” <em>Usda.gov</em>, 2017. https://www.ers.usda.gov/amber-waves/2011/december/data-feature-mapping-food-deserts-in-the-u-s (accessed Dec. 08, 2026).</p>
+                    <p id="src5">5. District of Columbia Office of Planning, “OP Demographic Data HUB,” <em>DC Government - Office of Planning Demographic Data Hub.</em> https://opdatahub.dc.gov/datasets/43e7da983bd24f8cbaceb6e654f0da3d/explore?location=38.984782,-77.067605,12 (accessed Dec. 08, 2026).</p>
+                    <p id="src6">6. “Grocery Store Locations,” <em>ArcGIS Hub</em>, June 22, 2012. https://hub.arcgis.com/datasets/DCGIS::grocery-store-locations/about (accessed Dec. 09, 2026).</p>
+                    <p id="src7">7. “Geographies in EdScape,” <em>Dc.gov</em>, 2024. https://edscape.dc.gov/page/geographies-edscape (accessed Dec. 09, 2026).</p>
+                    <p id="src8">8. Alcoholic Beverage and Cannabis Administration (ABCA), “Full-Service Grocery Store,” <em>Alcoholic Beverage and Cannabis Administration (ABCA).</em> https://abca.dc.gov/page/full-service-grocery-store (accessed Dec. 09, 2026).</p>
+                    <p id="src9">9. T. Mukherjee, “Redlining’s Legacy: Food Deserts, Insecurity, and Health – <em>Morning Sign out at UCI</em>,” MORNING SIGN OUT AT UCI, Sept. 28, 2020. https://sites.uci.edu/morningsignout/2020/09/28/redlinings-legacy-food-deserts-insecurity-and-health/ (accessed Dec. 09, 2026).</p>
+                    <p id="src10">10. J. Story, “Overview of Takings Clause | Constitution Annotated | <em>Congress.Gov</em> | Library of Congress,” Congress.gov. https://constitution.congress.gov/browse/essay/amdt5-10-1/ALDE_00013280/ (accessed Dec. 09, 2026).</p>
+                    <p id="src11">11. U.S. Census Bureau, “2019–2023 American Community Survey: Key Demographic Indicators for District of Columbia (Ward-by-Ward),” Statistical report, 2023. Accessed: Dec. 09, 2026. [Online]. Available: https://planning.dc.gov/sites/default/files/dc/sites/op/page_content/attachments/Key%20Demographic%20Indicators%202019-2023.pdf</p>
+                    <p id="src12">12. Open Data DC, “Metro Station Entrances in DC,” <em>ArcGIS</em>, Mar. 20, 2024. https://www.arcgis.com/home/item.html?id=ab5661e1a4d74a338ee51cd9533ac787#overview</p>
+                    <p id="src13">13. Open Data DC, “Metro Bus Stops,” <em>ArcGIS</em>. [Online]. Available: https://www.arcgis.com/home/item.html?id=e85b5321a5a84ff9af56fd614dab81b3#overview</p>
+                    <p id="src14">14. U.S. Bureau of Labor Statistics, “Consumer Price Index Historical Tables for Washington-Arlington-Alexandria, DC-VA-MD-WV,” Bureau of Labor Statistics. Accessed: Dec. 09, 2026. [Online]. Available: https://www.bls.gov/regions/mid-atlantic/data/consumerpriceindexhistorical_washingtondc_table.htm</p>
+                    <p id="src15">15. U.S. Bureau of Labor Statistics, “Consumer Price Index,” Bls.gov. Accessed: Dec. 09, 2026. [Online]. Available: https://www.bls.gov/cpi/</p>
+                    <p id="src16">16. “Consumer Price Index Historical Tables for Washington-Arlington-Alexandria, DC-VA-MD-WV : Mid–Atlantic Information Office : U.S. Bureau of Labor Statistics,” Bureau of Labor Statistics. Accessed: Dec. 09, 2026. [Online]. Available: https://www.bls.gov/regions/mid-atlantic/data/consumerpriceindexhistorical_washingtondc_table.htm</p>
+                    <p id="src17">17. “Supplemental Nutrition Assistance Program (SNAP) | Food and Nutrition Administration,” Google.com. Accessed: Dec. 09, 2026. [Online]. Available: https://www.fna.usda.gov/snap/supplemental-nutrition-assistance-program</p>
+                    <p id="src18">18. “Explainer: Understanding the SNAP Program—and What Cuts to These Benefits May Mean,” Kennedy_School. Accessed: Dec. 09, 2026. [Online]. Available: https://www.hks.harvard.edu/faculty-research/policy-topics/social-policy/explainer-understanding-snap-program-and-what-cuts</p>
                 </div>
-                <div class="down-arrow-container">
-                    <a href="#p1-container">
-                        <span class="down-arrow">↓</span>
-                    </a>
-                </div>
-            </div>
-                <div class="up-arrow-container">
-                    <a href="#p1-container">
-                        <span class="up-arrow">↑</span>
-                    </a>
-                </div>
-                <div class="down-arrow-container">
-                    <a href="#p2-container">
-                        <span class="down-arrow">↓</span>
-                    </a>
-                </div>
+               
             </div>
         </div>
         <header>
-            <h1>Food Access in Washington, DC Map</h1>
+            <!-- <h1>Food Access in Washington, DC Map</h1> -->
             <p></p>
         </header>
         <!-- Map is gonna be here ??-->
         <main>
-            <div id="map"></div>
+            <!-- SUMMARY MAP -->
+            <!-- <div class="map" id="summary-map"></div> -->
         </main>
 
         <!-- Leaflet JS -->
@@ -114,6 +538,36 @@
             integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
             crossorigin="">
         </script>
+        <!-- Turf JS -->
+        <script src="https://cdn.jsdelivr.net/npm/@turf/turf@7/turf.min.js"></script>
+        <!-- Chart JS -->
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+        <!-- Popup -->
+        <script src="popup.js"></script>
+
+        <!-- Summary map -->
         <script src="script.js"></script>
+        <!-- Grocery store buffer map -->
+        <script src="grocery_map.js"></script>
+        <!-- Grocery store buffer chloropleth map -->
+         <!-- RENAME FILE LATER -- spelled choropleth wrong -->
+        <script src="grocery_chloropleth_map.js"></script>
+        <!-- Public transportation map -->
+        <script src="public_transport_map.js"></script>
+        <!-- Food providers map -->
+        <script src="food_providers_map.js"></script>
+
+
+        <script src="typewriter.js"></script>
+
+        <!-- Bar graph -->
+        <script src="income_bargraph.js"></script>
+        <!-- Connction digram -->
+        <script src="connection-diagram.js"></script>
+        <!-- Cost of living YoY line graph -->
+        <script src="linegraph.js"></script>
+
+
     </body>
 </html>

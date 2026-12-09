@@ -15,26 +15,99 @@
 .test {
     color:aqua
 } */
+ 
 html {
     scroll-behavior: smooth;
-    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    font-family: "PT Mono", monospace;
+    background-color: rgb(211, 190, 174);
 }
 
 h1 {
-    font-size: 4rem;
+    font-size: 3rem;
+}
+
+a {
+    text-decoration: none;
+}
+
+.typewriter {
+    display: inline-block;
+    overflow: hidden;
+    border-right: .15em solid orange;
+    white-space: nowrap;
+    letter-spacing: .05em;
+    width: 0;
+    /* animation:
+        typing 0.5s linear forwards,
+        blink-caret .75s step-end infinite; */
+}
+
+.typewriter.active {
+    animation:
+    typing 0.8s linear forwards,
+    blink-caret .75s step-end infinite;
+}
+@keyframes typing {
+    from { width: 0 }
+    to { width: 100% }
+}
+
+/* The typewriter cursor effect */
+@keyframes blink-caret {
+  from, to { border-color: transparent }
+  50% { border-color: orange; }
 }
 
 /* All pages */
 .page-container {
-    background: green;
+    /* background: green; */
     height: 100vh;
     width: 100vw;
+    position: relative;
+}
+
+.up-arrow-container {
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+    top: 5%;
+    display: flex;
+    /* align-items: center; */
+    gap: 15px;
+}
+
+.up-arrow {
+    /* Center arrow in circle */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 50px;
+    height: 50px;
+    /* background-color: #3498db; */
+    border-color: black;
+    border-width: 1px;
+    border-style: solid;
+    /* Make it a circle */
+    border-radius: 50%;
+    /* Font */
+    color: black;
+    font-size: 2rem;
+    /* Fade */
+    transition-duration: 0.3s;
+}
+
+.up-arrow:hover {
+    background-color: black;
+    color: white;
 }
 
 .down-arrow-container {
     position: absolute;
     bottom: 40px;
     right: 40px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
 }
 
 .down-arrow {
@@ -62,6 +135,80 @@ h1 {
     color: white;
 }
 
+/* Show popup */
+.popup-box.active {
+    display: block;
+}
+
+/* Popup x button */
+.popup-close {
+    position: absolute;
+    top: 5px;
+    right: 8px;
+    border: none;
+    background: none;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* The text and question mark */
+.popup-container {
+    position: relative;
+    width: fit-content;
+}
+
+/* Question mark */
+.question-mark {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 20px;
+    height: 20px;
+
+    border: 1px solid black;
+    border-radius: 50%;
+
+    font-size: 14px;
+    cursor: help;
+}
+
+/* Popup box: hidden by default */
+.popup-box {
+    display: none;
+
+    position: absolute;
+    top: 0;
+    left: 100%;
+
+    margin-left: 15px;
+    width: 250px;
+
+    padding: 15px;
+    background: white;
+    border: 1px solid black;
+    border-radius: 8px;
+
+    font-size: 14px;
+    line-height: 1.5;
+
+    z-index: 100;
+}
+
+/* P4 POPUP */
+#p4-right .popup-container {
+    display: inline-block;
+    position: relative;
+    width: auto;
+}
+
+#p4-right .popup-box {
+    top: 100%;
+    left: 0;
+    margin-left: 0;
+}
+
+
 /* ---------------------------- */
 /* P1: TITLE */
 /* ---------------------------- */
@@ -72,9 +219,10 @@ h1 {
 }
 /* Title on P1 */
 .title-container {
-    background: red;
+    /* background: red; */
     width: 75vw;
 }
+
 
 /* ---------------------------- */
 /* P2: FOOD INSECURITY DEFINITION */
@@ -88,12 +236,227 @@ h1 {
     /* Text alignment */
     text-align: center;
 }
-#map {
-    width: 100%;
-    height: 70vh;
-    min-height: 450px;
-    border-radius: 8px;
+
+/* ---------------------------- */
+/* P3: CORRELATING FACTORS */
+/* ---------------------------- */
+#p3-container {
+    position: relative;
+    box-sizing: border-box;
+    padding: 90px 2vw 110px;
 }
+
+/* .clipart {
+    width: 5vw;
+} */
+
+.slide {
+    /* background: green; */
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.slide-heading {
+    height: 15vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    flex-direction: column;
+}
+
+.slide-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 3vw;
+    flex: 1;
+}
+
+#p3-container .first-box,
+#p3-container .seconnd-box,
+#p3-container .third-box {
+    width: 30%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+#person-clipart {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 2vw;
+}
+
+.orange-person {
+    filter: brightness(0)
+        saturate(100%)
+        invert(57%)
+        sepia(90%)
+        saturate(1000%)
+        hue-rotate(1deg);
+}
+
+.blue-person {
+    filter: brightness(0)
+        saturate(100%)
+        invert(35%)
+        sepia(90%)
+        saturate(1500%)
+        hue-rotate(190deg);
+}
+
+#car-clipart img {
+    width: 15vw;
+    filter: brightness(0)
+    saturate(100%);
+}
+
+#cactus-clipart img {
+    width: 4vw;
+    filter: brightness(0)
+    saturate(100%);
+}
+
+/* ---------------------------- */
+/* P4: WHAT ARE FOOD DESERTS */
+/* ---------------------------- */
+#p4-container {
+    display: flex;
+    /* Horizontal alignment */
+    /* justify-content: center; */
+    /* Vertical alignment */
+    align-items: center;
+    /* Text alignment */
+    /* text-align: center; */
+    margin-left: 1vw;
+}
+
+#p4-container .slide {
+    width: 100%;
+    height: 100%;
+}
+
+#p4-container .slide-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5vw;
+}
+
+#p4-container .slide-heading {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: left;
+}
+
+.map-container {
+    width: 55%;
+}
+
+.right-container {
+    /* background: orange; */
+    width: 40%;
+    justify-content: center;
+    display: flex;
+    margin-right: 5vw;
+}
+.right {
+    width: 100%;
+    line-height: 1.7;
+    /* background: yellow; */
+}
+
+#p4-left {
+    width: 50vw;
+    height: 100vh;
+    background: purple;
+}
+
+
+
+#grocery-map {
+    height: 60vh;
+    width: 50vw;
+}
+
+/* ---------------------------- */
+/* P5: FOOD DESERT CHOROPLETH */
+/* ---------------------------- */
+#p5-container {
+    display: flex;
+    flex-direction: column; /* Stack contents vertically */
+    justify-content: center; /* Center vertically */
+    align-items: center; /* Center horizontally */
+    text-align: center;
+    gap: 20px;
+}
+
+#p5-container .slide {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#p5-container .slide-heading {
+    width: 100%;
+    min-height: 12vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-sizing: border-box;
+    /* background-color: yellow; */
+}
+
+#p5-container .slide > p {
+    max-width: 900px;
+    text-align: center;
+    line-height: 1.5;
+    margin: 10px auto 20px;
+}
+#grocery-choropleth-map {
+    height: 60vh;
+    width: 60vw;
+}
+
+/* ---------------------------- */
+/* P6: MEDIAN INCOME BAR GRAPH */
+/* ---------------------------- */
+#p6-container {
+    display: flex;
+    /* Horizontal alignment */
+    /* justify-content: center; */
+    /* Vertical alignment */
+    align-items: center;
+    /* Text alignment */
+    /* text-align: center; */
+    margin-left: 1vw;
+}
+
+#income-bargraph-container {
+    height: 50vh;
+    width: 50vw;
+    justify-content: center;
+    align-content: center;
+    display: flex;
+    /* background: pink; */
+}
+/* .map { */
+    /* width: 100%; */
+    /* height: 70vh; */
+    /* height: 50px; */
+    /* min-height: 450px; */
+    /* border-radius: 8px; */
+/* } */
 
 /* Legend box */
 .legend {
@@ -114,4 +477,422 @@ h1 {
     margin-right: 8px;
     vertical-align: middle;
     opacity: 0.75;
+}
+
+/* ---------------------------- */
+/* P7: MEDIAN INCOME BAR GRAPH */
+/* ---------------------------- */
+#p7-container {
+    /* display: flex; */
+    position: relative;
+    box-sizing: border-box;
+    /* Horizontal alignment */
+    /* justify-content: center; */
+    /* Vertical alignment */
+    /* align-items: center; */
+    /* Text alignment */
+    /* text-align: center; */
+    /* margin-left: 1vw;
+    background-color: pink; */
+}
+
+/* #p7-container > p {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+} */
+
+#p7-container .slide {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+#p7-container .slide-heading{
+    height: 15vh;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* #connection-info {
+    background: lightseagreen;
+    height: 10vh;
+    width: 10vw;
+} */
+
+#income-food-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: -14vh;
+}
+
+#connection-info {
+    width: 80vw;
+    height: 10vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    /* background: lightyellow; */
+}
+
+#income-food {
+    width: 50vw;
+    display: grid;
+    grid-template-columns: repeat(5, 10vw);
+    grid-template-rows: 10vh 10vh;
+    align-items: center;
+}
+
+#gov-connection,
+#store-connection,
+#impoverish-connection {
+    grid-row: 1;
+    height: 10vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+#gov-connection {
+    grid-column: 1;
+}
+
+#store-connection {
+    grid-column: 3;
+}
+
+#impoverish-connection {
+    grid-column: 5;
+}
+
+.connection {
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.line-connection {
+    flex: 1;
+    height: 2px;
+    background: black;
+}
+.x-connection {
+    color: black;
+    font-size: 24px;
+    line-height: 1;
+    padding: 0 4px;
+}
+
+.arrow-connection {
+    width: 0;
+    height: 0;
+    border-top: 6px solid transparent;
+    border-bottom: 6px solid transparent;
+    border-left: 9px solid black;
+}
+
+.return-connection {
+    grid-column: 3/6;
+    grid-row: 2;
+    justify-self: center;
+    align-self: start;
+    position: relative;
+    width: 20vw;
+    height: 8vh;
+    border-left: 2px solid black;
+    border-right: 2px solid black;
+    border-bottom: 2px solid black;
+    border-top: none;
+}
+
+.return-arrow-connection {
+    position: absolute;
+    top: -9px;
+    left: -7px;
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-bottom: 9px solid black;
+}
+
+.return-x-connection {
+    position: absolute;
+    bottom: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0 5px;
+    font-size: 24px;
+    line-height: 1;
+}
+
+/* ---------------------------- */
+/* P8: VEHICLE OWNERSHIP */
+/* ---------------------------- */
+/* ---------------------------- */
+/* P8: VEHICLE OWNERSHIP */
+/* ---------------------------- */
+
+#p8-container {
+    box-sizing: border-box;
+    padding: 12vh 2vw 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Main three-column layout */
+.vehicle-grid {
+    display: grid;
+    grid-template-columns: 100px 1fr 28vw;
+    column-gap: 20px;
+    row-gap: 25px;
+    align-items: center;
+    width: 100%;
+}
+
+/* Column headings */
+.vehicle-grid h2 {
+    font-size: 1.2rem;
+    font-weight: normal;
+    text-align: center;
+    margin: 0;
+}
+
+/* Ward labels */
+.row-label {
+    font-size: 1.2rem;
+    text-align: left;
+}
+
+.house-display {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    background-color: rgb(211, 190, 174);
+    cursor: help;
+}
+
+/* Houses in each row */
+.house-row {
+    display: flex;
+    justify-content: center;
+    /* background-color: pink; */
+    gap: 12px;
+}
+
+/* Individual houses */
+.house {
+    position: relative;
+    width: 55px;
+    height: 70px;
+    background-image: url("home.svg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+}
+
+.house::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("home.svg");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    filter: brightness(0);
+    clip-path: inset(0 calc(100% - var(--fill)) 0 0);
+}
+
+.row-percentage {
+    font-size: 1.3rem;
+    text-align: center;
+}
+
+.row-explanation {
+    font-size: 1.2rem;
+    line-height: 1.5;
+    padding: 0 10px;
+}
+
+/* Hover popup */
+.house-tooltip {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    padding: 10px 15px;
+    background: white;
+    border: 1px solid black;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    z-index: 100;
+}
+
+/* Show popup */
+.house-display:hover .house-tooltip,
+.house-display:focus .house-tooltip {
+    display: block;
+}
+
+/* ---------------------------- */
+/* P9: PUBLIC TRANSPORTATION */
+/* ---------------------------- */
+#p9-container {
+    display: flex;
+    /* Horizontal alignment */
+    /* justify-content: center; */
+    /* Vertical alignment */
+    align-items: center;
+    /* Text alignment */
+    /* text-align: center; */
+    margin-left: 1vw;
+}
+#p9-left {
+    background-color: pink;
+    width: 50vw;
+    height: 100vh;
+}
+
+#p9-right {
+    background-color: rgb(116, 29, 43);
+    width: 50vw;
+    height: 100vh;
+}
+#public-transport-map {
+    height: 50vh;
+    width: 50vw;
+}
+
+/* Each group contains a title and a house row */
+.house-group {
+    margin-bottom: 35px;
+}
+
+/* ---------------------------- */
+/* P10: COST OF LIVING */
+/* ---------------------------- */
+#p10-container {
+    /* display: flex; */
+    box-sizing: border-box;
+    /* Horizontal alignment */
+    /* justify-content: center; */
+    /* Vertical alignment */
+    /* align-items: center; */
+    /* Text alignment */
+    /* text-align: center; */
+    /* margin-left: 1vw; */
+    padding: 40px 5vw;
+}
+/* #p10-left {
+    background-color: pink;
+    width: 50vw;
+    height: 100vh;
+}
+
+#p10-right {
+    background-color: rgb(116, 29, 43);
+    width: 50vw;
+    height: 100vh;
+} */
+
+#p10-container .slide {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+}
+
+#p10-container .slide-heading {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+}
+
+#p10-container .slide > p {
+    max-width: 850px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+#cost-linegraph {
+    width: 65vw;
+    height: 30vh;
+}
+
+#linegraph-container {
+    /* background-color: orange; */
+    width: 100vw;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+#cost-linegraph-container {
+    width: 50vw;
+    height: 40vh;
+    /* background-color: pink; */
+}
+
+#linegraph-desc {
+    /* background-color: yellow; */
+    width: 50vw;
+    height: 40vh;
+}
+
+/* ---------------------------- */
+/* P11: FOOD PROVIDERS */
+/* ---------------------------- */
+#p11-container {
+    display: flex;
+    /* Horizontal alignment */
+    justify-content: center;
+    /* Vertical alignment */
+    align-items: center;
+    /* Text alignment */
+    /* text-align: center; */
+    margin-left: 1vw;
+    gap: 5vw;
+}
+.first-box,
+.second-box,
+.third-box {
+    /* background: pink; */
+    width: 25vw;
+    min-height: 50vh;
+    border-radius: 28px;
+    display: flex;
+    /* justify-content: center; */
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+}
+
+#food-providers-map {
+    height: 70vh;
+    width: 60vw;
+}
+
+#summary-map {
+    height: 70vh;
+    width: 60vw;
 }
